@@ -19,8 +19,9 @@ export const getAuthTokenFromBrowser = async () => {
 			"https://www.dps.texas.gov/section/driver-license/driver-license-services-appointments",
 		);
 
-		await page.waitForSelector(".btn-primary");
-		await page.click(".btn-primary");
+		const scheduleBtn = '.btn-primary:has-text("Schedule a driver license appointment")';
+		await page.waitForSelector(scheduleBtn);
+		await page.click(scheduleBtn);
 
 		// English button
 		await page.waitForSelector(".container > button");
